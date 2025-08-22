@@ -4,13 +4,17 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Mail, Phone, MapPin, Github, Linkedin, Send, MessageCircle } from "lucide-react";
+import emailjs from "emailjs-com"; // install with: npm install emailjs-com
+import { useState } from "react";
 
 const Contact = () => {
+  const [loading, setLoading] = useState(false);
+
   const contactInfo = [
     {
       icon: <Mail className="h-6 w-6" />,
       title: "Email",
-      value: "sanjithm@gmail.com",
+      value: "sanjithmit@gmail.com",
       href: "mailto:sanjithm@gmail.com",
       description: "Drop me a line anytime"
     },
@@ -35,7 +39,7 @@ const Contact = () => {
       icon: <Github className="h-6 w-6" />,
       name: "GitHub",
       username: "@sanjithm",
-      href: "https://github.com/sanjithm",
+      href: "https://github.com/sanjith3",
       color: "hover:text-gray-400"
     },
     {
@@ -47,15 +51,35 @@ const Contact = () => {
     }
   ];
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    // Handle form submission here
-    console.log("Form submitted");
+    setLoading(true);
+
+    emailjs
+      .sendForm(
+        "service_pgiix2v", // from EmailJS dashboard
+        "template_77m0tcg", // create template with to: sanjithmit@gmail.com
+        e.currentTarget,
+        "_0APTFWFJ8rLEfi-M" // from EmailJS account
+      )
+      .then(
+        () => {
+          alert("✅ Message sent successfully!");
+          setLoading(false);
+          e.currentTarget.reset();
+        },
+        (error) => {
+          console.error("❌ Error:", error);
+          alert("Something went wrong, please try again.");
+          setLoading(false);
+        }
+      );
   };
 
   return (
     <section id="contact" className="py-20 bg-secondary/10">
       <div className="container mx-auto px-6">
+        {/* Title */}
         <motion.div
           initial={{ opacity: 0, y: 50 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -73,7 +97,7 @@ const Contact = () => {
         </motion.div>
 
         <div className="grid lg:grid-cols-2 gap-12">
-          {/* Contact Information */}
+          {/* Contact Info + Social */}
           <motion.div
             initial={{ opacity: 0, x: -50 }}
             whileInView={{ opacity: 1, x: 0 }}
@@ -111,15 +135,9 @@ const Contact = () => {
                         {contact.icon}
                       </div>
                       <div>
-                        <h4 className="text-lg font-semibold text-foreground">
-                          {contact.title}
-                        </h4>
-                        <p className="text-primary font-medium">
-                          {contact.value}
-                        </p>
-                        <p className="text-sm text-muted-foreground">
-                          {contact.description}
-                        </p>
+                        <h4 className="text-lg font-semibold text-foreground">{contact.title}</h4>
+                        <p className="text-primary font-medium">{contact.value}</p>
+                        <p className="text-sm text-muted-foreground">{contact.description}</p>
                       </div>
                     </div>
                   </Card>
@@ -134,9 +152,7 @@ const Contact = () => {
               transition={{ duration: 0.6, delay: 0.4 }}
               viewport={{ once: true }}
             >
-              <h4 className="text-xl font-semibold text-foreground mb-4">
-                Follow me on social media
-              </h4>
+              <h4 className="text-xl font-semibold text-foreground mb-4">Follow me on social media</h4>
               <div className="flex gap-4">
                 {socialLinks.map((social, index) => (
                   <motion.a
@@ -153,16 +169,12 @@ const Contact = () => {
                   >
                     <Card className="p-4 bg-card/50 backdrop-blur-sm border border-primary/20 shadow-glow hover:shadow-glow-strong transition-all duration-300">
                       <div className="flex flex-col items-center gap-2">
-                        <div className={`text-primary group-${social.color} transition-colors`}>
+                        <div className={`text-primary ${social.color} transition-colors`}>
                           {social.icon}
                         </div>
                         <div className="text-center">
-                          <div className="text-sm font-medium text-foreground">
-                            {social.name}
-                          </div>
-                          <div className="text-xs text-muted-foreground">
-                            {social.username}
-                          </div>
+                          <div className="text-sm font-medium text-foreground">{social.name}</div>
+                          <div className="text-xs text-muted-foreground">{social.username}</div>
                         </div>
                       </div>
                     </Card>
@@ -184,124 +196,41 @@ const Contact = () => {
                 <div className="p-2 bg-primary/20 rounded-lg text-primary">
                   <MessageCircle className="h-6 w-6" />
                 </div>
-                <h3 className="text-2xl font-bold text-foreground">
-                  Send me a message
-                </h3>
+                <h3 className="text-2xl font-bold text-foreground">Send me a message</h3>
               </div>
 
               <form onSubmit={handleSubmit} className="space-y-6">
                 <div className="grid md:grid-cols-2 gap-4">
-                  <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.5, delay: 0.1 }}
-                    viewport={{ once: true }}
-                  >
-                    <label className="block text-sm font-medium text-foreground mb-2">
-                      First Name *
-                    </label>
-                    <Input
-                      placeholder="John"
-                      required
-                      className="bg-background/50 border-primary/30 focus:border-primary"
-                    />
-                  </motion.div>
-                  
-                  <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.5, delay: 0.2 }}
-                    viewport={{ once: true }}
-                  >
-                    <label className="block text-sm font-medium text-foreground mb-2">
-                      Last Name *
-                    </label>
-                    <Input
-                      placeholder="Doe"
-                      required
-                      className="bg-background/50 border-primary/30 focus:border-primary"
-                    />
-                  </motion.div>
+                  <div>
+                    <label className="block text-sm font-medium text-foreground mb-2">First Name *</label>
+                    <Input name="first_name" placeholder="John" required className="bg-background/50 border-primary/30 focus:border-primary"/>
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium text-foreground mb-2">Last Name *</label>
+                    <Input name="last_name" placeholder="Doe" required className="bg-background/50 border-primary/30 focus:border-primary"/>
+                  </div>
                 </div>
 
-                <motion.div
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.5, delay: 0.3 }}
-                  viewport={{ once: true }}
-                >
-                  <label className="block text-sm font-medium text-foreground mb-2">
-                    Email Address *
-                  </label>
-                  <Input
-                    type="email"
-                    placeholder="john.doe@example.com"
-                    required
-                    className="bg-background/50 border-primary/30 focus:border-primary"
-                  />
-                </motion.div>
+                <div>
+                  <label className="block text-sm font-medium text-foreground mb-2">Email Address *</label>
+                  <Input type="email" name="email" placeholder="john.doe@example.com" required className="bg-background/50 border-primary/30 focus:border-primary"/>
+                </div>
 
-                <motion.div
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.5, delay: 0.4 }}
-                  viewport={{ once: true }}
-                >
-                  <label className="block text-sm font-medium text-foreground mb-2">
-                    Subject *
-                  </label>
-                  <Input
-                    placeholder="Project Collaboration"
-                    required
-                    className="bg-background/50 border-primary/30 focus:border-primary"
-                  />
-                </motion.div>
+                <div>
+                  <label className="block text-sm font-medium text-foreground mb-2">Subject *</label>
+                  <Input name="subject" placeholder="Project Collaboration" required className="bg-background/50 border-primary/30 focus:border-primary"/>
+                </div>
 
-                <motion.div
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.5, delay: 0.5 }}
-                  viewport={{ once: true }}
-                >
-                  <label className="block text-sm font-medium text-foreground mb-2">
-                    Message *
-                  </label>
-                  <Textarea
-                    placeholder="Tell me about your project, ideas, or just say hello..."
-                    rows={6}
-                    required
-                    className="bg-background/50 border-primary/30 focus:border-primary resize-none"
-                  />
-                </motion.div>
+                <div>
+                  <label className="block text-sm font-medium text-foreground mb-2">Message *</label>
+                  <Textarea name="message" placeholder="Tell me about your project, ideas, or just say hello..." rows={6} required className="bg-background/50 border-primary/30 focus:border-primary resize-none"/>
+                </div>
 
-                <motion.div
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.5, delay: 0.6 }}
-                  viewport={{ once: true }}
-                >
-                  <Button
-                    type="submit"
-                    size="lg"
-                    className="w-full bg-primary hover:bg-primary/90 text-primary-foreground shadow-glow hover:shadow-glow-strong transition-all duration-300"
-                  >
-                    <Send className="mr-2 h-5 w-5" />
-                    Send Message
-                  </Button>
-                </motion.div>
+                <Button type="submit" size="lg" disabled={loading} className="w-full bg-primary hover:bg-primary/90 text-primary-foreground shadow-glow hover:shadow-glow-strong transition-all duration-300">
+                  <Send className="mr-2 h-5 w-5" />
+                  {loading ? "Sending..." : "Send Message"}
+                </Button>
               </form>
-
-              <motion.div
-                initial={{ opacity: 0 }}
-                whileInView={{ opacity: 1 }}
-                transition={{ duration: 0.5, delay: 0.7 }}
-                viewport={{ once: true }}
-                className="mt-6 p-4 bg-primary/10 rounded-lg border border-primary/20"
-              >
-                <p className="text-sm text-muted-foreground text-center">
-                  I typically respond within 24 hours. Looking forward to hearing from you!
-                </p>
-              </motion.div>
             </Card>
           </motion.div>
         </div>
@@ -314,12 +243,8 @@ const Contact = () => {
           viewport={{ once: true }}
           className="text-center mt-20 pt-8 border-t border-primary/20"
         >
-          <p className="text-muted-foreground">
-            © 2025 Sanjith M - All Rights Reserved
-          </p>
-          <p className="text-sm text-muted-foreground mt-2">
-            Built with React, TypeScript, and lots of ☕
-          </p>
+          <p className="text-muted-foreground">© 2025 Sanjith M - All Rights Reserved</p>
+          <p className="text-sm text-muted-foreground mt-2">Built with React, TypeScript, and lots of ☕</p>
         </motion.div>
       </div>
     </section>

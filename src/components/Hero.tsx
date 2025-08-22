@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { ChevronDown, Download } from "lucide-react";
-import profileImage from "@/assets/sanjith-profile.jpg";
+import profileImage from "@/assets/sanjith-profile.png";
 
 const Hero = () => {
   const scrollToSection = (sectionId: string) => {

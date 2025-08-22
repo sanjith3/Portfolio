@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { Card } from "@/components/ui/card";
-import profileImage from "@/assets/sanjith-profile.jpg";
+import profileImage from "@/assets/sanjith-profile.png"; // Ensure this path is correct
 
 const About = () => {
   return (
@@ -29,12 +29,13 @@ const About = () => {
             className="order-2 lg:order-1"
           >
             <div className="relative">
-              <Card className="p-1 bg-gradient-accent border-0">
+              <Card className="p-1  bg-gradient-accent border-0">
                 <div className="w-full h-96 rounded-lg overflow-hidden">
                   <img
                     src={profileImage}
                     alt="Sanjith M - About"
-                    className="w-full h-full object-cover"
+                    className="w-full h-full object-contain rounded-lg shadow-lg bg-background"
+                    loading="lazy"
                   />
                 </div>
               </Card>
@@ -102,8 +103,9 @@ const About = () => {
                   whileHover={{ scale: 1.05 }}
                   transition={{ type: "spring", stiffness: 300 }}
                 >
-                  <div className="text-2xl font-bold text-primary">2+</div>
-                  <div className="text-sm text-muted-foreground">Years Experience</div>
+                  
+                  {/*<div className="text-2xl font-bold text-primary">1</div>
+                  <div className="text-sm text-muted-foreground">Years Experience</div>*/}
                 </motion.div>
               </div>
             </Card>

@@ -11,17 +11,6 @@ const Education = () => {
       location: "Coimbatore, India",
       period: "2022 - 2025",
       grade: "74%",
-      description: "Focused on comprehensive information technology curriculum covering programming, database management, web development, and software engineering principles.",
-      subjects: [
-        "Data Structures & Algorithms",
-        "Database Management Systems",
-        "Web Technologies",
-        "Software Engineering",
-        "Computer Networks",
-        "Programming Languages",
-        "System Analysis & Design",
-        "Information Security"
-      ],
       icon: <GraduationCap className="h-6 w-6" />
     },
     {
@@ -30,52 +19,43 @@ const Education = () => {
       location: "Coimbatore, India", 
       period: "2018 - 2019",
       grade: "67%",
-      description: "Completed higher secondary education with focus on Science stream, building strong foundation in mathematics and computer science.",
-      subjects: [
-        "Mathematics",
-        "Physics", 
-        "Chemistry",
-        "Computer Science",
-        "English"
-      ],
       icon: <BookOpen className="h-6 w-6" />
     },
     {
       degree: "SSLC",
       institution: "Corporation High School",
-      location: "Manjukaramapalayam, Coimbatore",
+      location: "Coimbatore,India",
       period: "2016 - 2017",
       grade: "78.6%",
-      description: "Completed secondary education with excellent academic performance, demonstrating strong fundamentals across all subjects.",
-      subjects: [
-        "Mathematics",
-        "Science",
-        "Social Studies", 
-        "English",
-        "Tamil"
-      ],
       icon: <Target className="h-6 w-6" />
     }
   ];
 
   const certifications = [
     {
+      title: "Python",
+      provider: "HackerRank",
+      year: "2025",
+    },
+    {
+      title: "Full Stack Python",
+      provider: "Yale IT Skill Hub",
+      year: "2024",
+    },
+    {
       title: "Python Stack",
       provider: "Great Learning",
       year: "2024",
-      description: "Comprehensive Python programming certification covering advanced concepts and frameworks."
     },
     {
       title: "MySQL Basics", 
       provider: "Great Learning",
       year: "2024",
-      description: "Database management and SQL query optimization certification."
     },
     {
       title: "Front End Development HTML",
       provider: "Great Learning", 
       year: "2024",
-      description: "Modern HTML5 and responsive web development certification."
     }
   ];
 
@@ -100,7 +80,6 @@ const Education = () => {
 
         {/* Education Timeline */}
         <div className="relative mb-20">
-          {/* Timeline Line */}
           <div className="absolute left-8 top-0 bottom-0 w-0.5 bg-gradient-accent"></div>
 
           {education.map((edu, index) => (
@@ -112,16 +91,12 @@ const Education = () => {
               viewport={{ once: true }}
               className="relative mb-12 last:mb-0"
             >
-              {/* Timeline Node */}
               <motion.div
                 className="absolute left-6 w-4 h-4 bg-primary rounded-full border-4 border-background shadow-glow"
                 whileHover={{ scale: 1.2 }}
               />
-
-              {/* Education Card */}
               <div className="ml-20">
                 <Card className="p-8 bg-card/50 backdrop-blur-sm border border-primary/20 shadow-glow hover:shadow-glow-strong transition-all duration-300">
-                  {/* Header */}
                   <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between mb-6">
                     <div className="flex items-start gap-4 mb-4 lg:mb-0">
                       <div className="p-3 bg-primary/20 rounded-lg text-primary flex-shrink-0">
@@ -141,7 +116,6 @@ const Education = () => {
                         )}
                       </div>
                     </div>
-                    
                     <div className="flex flex-col gap-2">
                       <div className="flex items-center gap-2 text-muted-foreground">
                         <Calendar className="h-4 w-4" />
@@ -157,40 +131,13 @@ const Education = () => {
                       </div>
                     </div>
                   </div>
-
-                  {/* Description */}
-                  <p className="text-muted-foreground mb-6 leading-relaxed">
-                    {edu.description}
-                  </p>
-
-                  {/* Key Subjects */}
-                  <div>
-                    <h4 className="text-lg font-semibold text-foreground mb-3">
-                      Key Subjects:
-                    </h4>
-                    <div className="flex flex-wrap gap-2">
-                      {edu.subjects.map((subject, subjectIndex) => (
-                        <motion.span
-                          key={subject}
-                          initial={{ opacity: 0, scale: 0.8 }}
-                          whileInView={{ opacity: 1, scale: 1 }}
-                          transition={{ duration: 0.3, delay: subjectIndex * 0.05 }}
-                          viewport={{ once: true }}
-                          whileHover={{ scale: 1.05 }}
-                          className="px-3 py-1 bg-secondary/50 text-foreground rounded-full text-sm border border-primary/20"
-                        >
-                          {subject}
-                        </motion.span>
-                      ))}
-                    </div>
-                  </div>
                 </Card>
               </div>
             </motion.div>
           ))}
         </div>
 
-        {/* Certifications Section */}
+        {/* Certifications */}
         <motion.div
           initial={{ opacity: 0, y: 50 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -201,7 +148,6 @@ const Education = () => {
           <h3 className="text-3xl font-bold text-foreground text-center mb-8">
             Professional <span className="text-primary">Certifications</span>
           </h3>
-          
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
             {certifications.map((cert, index) => (
               <motion.div
@@ -226,17 +172,13 @@ const Education = () => {
                       </p>
                     </div>
                   </div>
-                  
-                  <p className="text-sm text-muted-foreground leading-relaxed">
-                    {cert.description}
-                  </p>
                 </Card>
               </motion.div>
             ))}
           </div>
         </motion.div>
 
-        {/* Achievements & Stats */}
+        {/* Achievements */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -248,28 +190,16 @@ const Education = () => {
             <h3 className="text-2xl font-bold text-foreground mb-6">
               Key Achievements
             </h3>
-            
             <div className="grid md:grid-cols-3 gap-8">
-              <motion.div
-                whileHover={{ scale: 1.05 }}
-                className="text-center"
-              >
+              <motion.div whileHover={{ scale: 1.05 }} className="text-center">
                 <div className="text-3xl font-bold text-primary mb-2">10+</div>
                 <div className="text-muted-foreground">AI & Full Stack Projects Built</div>
               </motion.div>
-              
-              <motion.div
-                whileHover={{ scale: 1.05 }}
-                className="text-center"
-              >
+              <motion.div whileHover={{ scale: 1.05 }} className="text-center">
                 <div className="text-3xl font-bold text-primary mb-2">20+</div>
                 <div className="text-muted-foreground">Students Guided in Python/Django</div>
               </motion.div>
-              
-              <motion.div
-                whileHover={{ scale: 1.05 }}
-                className="text-center"
-              >
+              <motion.div whileHover={{ scale: 1.05 }} className="text-center">
                 <div className="text-3xl font-bold text-primary mb-2">5+</div>
                 <div className="text-muted-foreground">WordPress Client Websites with SEO</div>
               </motion.div>
